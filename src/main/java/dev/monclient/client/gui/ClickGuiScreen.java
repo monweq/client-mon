@@ -8,6 +8,7 @@ import dev.monclient.client.module.Module;
 import dev.monclient.client.module.ModuleManager;
 import dev.monclient.client.module.categories.client.ClickGuiModule;
 import dev.monclient.client.module.setting.BoolSetting;
+import dev.monclient.client.module.setting.ButtonSetting;
 import dev.monclient.client.module.setting.ColorSetting;
 import dev.monclient.client.module.setting.DoubleSetting;
 import dev.monclient.client.module.setting.EnumSetting;
@@ -512,6 +513,15 @@ public final class ClickGuiScreen extends Screen {
         int ty = y + (SET_H - 8) / 2;
         String name = s.getName();
 
+        if (s instanceof ButtonSetting bs) {
+            RenderUtil.fillRounded(ctx, x + 6, y + 1, w - 12, SET_H - 2, 4,
+                    ColorUtil.withAlpha(Theme.accent(), hv ? 190 : 110));
+            ctx.drawText(tr, name, x + (w - tr.getWidth(name)) / 2, ty, Theme.TEXT, false);
+            addHit(x, y, w, SET_H, clip, btn -> {
+                if (btn == 0) bs.run();
+            }, null);
+            return;
+        }
         if (s instanceof BoolSetting b) {
             float t = Easing.smooth(boolAnims.getOrDefault(b, b.on() ? 1f : 0f), b.on() ? 1f : 0f, dt, 14f * speed);
             boolAnims.put(b, t);

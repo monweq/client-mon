@@ -3,6 +3,8 @@ package dev.monclient.client.module;
 import dev.monclient.client.core.MonClient;
 import dev.monclient.client.module.categories.client.ClickGuiModule;
 import dev.monclient.client.module.categories.client.NotificationsModule;
+import dev.monclient.client.module.categories.exploration.BaseFinderModule;
+import dev.monclient.client.module.categories.exploration.ChunkScannerModule;
 import dev.monclient.client.module.categories.hud.ArmorDurabilityModule;
 import dev.monclient.client.module.categories.hud.ArrayListModule;
 import dev.monclient.client.module.categories.hud.BiomeModule;
@@ -46,6 +48,10 @@ public final class ModuleManager {
         // Client
         register(new ClickGuiModule());
         register(new NotificationsModule());
+
+        // Exploration
+        register(new BaseFinderModule());
+        register(new ChunkScannerModule());
 
         // Movement
         register(new ToggleSprintModule());

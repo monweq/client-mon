@@ -7,6 +7,7 @@ import dev.monclient.client.hud.NotificationManager;
 import dev.monclient.client.keybind.KeybindManager;
 import dev.monclient.client.module.Module;
 import dev.monclient.client.module.ModuleManager;
+import dev.monclient.client.scan.ScanService;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -57,6 +58,7 @@ public final class MonClient implements ClientModInitializer {
             }
             KeybindManager.tick(mc);
             ModuleManager.INSTANCE.tick(mc);
+            ScanService.INSTANCE.tick(mc);
             ConfigManager.tick();
         } catch (Throwable t) {
             LOGGER.error("Unexpected error in client tick", t);

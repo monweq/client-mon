@@ -3,6 +3,7 @@ package dev.monclient.client.hud;
 import dev.monclient.client.core.MonClient;
 import dev.monclient.client.module.Module;
 import dev.monclient.client.module.ModuleManager;
+import dev.monclient.client.scan.BaseOverlay;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 
@@ -27,6 +28,7 @@ public final class HudRenderer {
                 }
             }
         }
+        BaseOverlay.render(ctx, mc);
     }
 
     /** Prepares, positions and draws one HUD module. Also used by the HUD editor. */

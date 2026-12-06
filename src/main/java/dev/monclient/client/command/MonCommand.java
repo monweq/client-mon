@@ -7,11 +7,13 @@ import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import dev.monclient.client.config.ConfigManager;
 import dev.monclient.client.core.MonClient;
+import dev.monclient.client.gui.BaseFinderScreen;
 import dev.monclient.client.gui.ClickGuiScreen;
 import dev.monclient.client.gui.HudEditorScreen;
 import dev.monclient.client.keybind.KeyNames;
 import dev.monclient.client.module.Module;
 import dev.monclient.client.module.ModuleManager;
+import dev.monclient.client.scan.ScanService;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.command.CommandSource;
@@ -60,6 +62,20 @@ public final class MonCommand {
                     MonClient.openScreenNextTick(HudEditorScreen::new);
                     return 1;
                 }))
+                .then(lit("bases")
+                        .executes(ctx -> {
+                            MonClient.openScreenNextTick(BaseFinderScreen::new);
+                            return 1;
+                        })
+                        .then(lit("rescan").executes(ctx -> {
+                            ScanService.INSTANCE.rescan();
+                            return 1;
+                        }))
+                        .then(lit("clear").executes(ctx -> {
+                            ScanService.INSTANCE.clear();
+                            ScanService.INSTANCE.clearTarget();
+                            return 1;
+                        })))
                 .then(lit("list").executes(ctx -> {
                     StringBuilder sb = new StringBuilder();
                     for (Module m : ModuleManager.INSTANCE.all()) {
