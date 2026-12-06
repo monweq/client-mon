@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "monclient",
+  "version": "${version}",
+  "name": "MON CLIENT",
+  "description": "An original, open-source utility and customization client for Fabric: modular HUD, animated ClickGUI, profiles and more. Intended for singleplayer and servers that permit client mods.",
+  "authors": [
+    "MON CLIENT contributors"
+  ],
+  "contact": {
+    "homepage": "https://github.com/YOUR_GITHUB_NAME/mon-client",
+    "sources": "https://github.com/YOUR_GITHUB_NAME/mon-client",
+    "issues": "https://github.com/YOUR_GITHUB_NAME/mon-client/issues"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.monclient.client.core.MonClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
